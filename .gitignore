@@ -13,3 +13,5 @@ android/app/google-services.json
 
 .vercel
 .env*
+release/
+android/gradle/gradle-daemon-jvm.properties

@@ -21,6 +21,14 @@
     {
       "src": "/terms",
       "dest": "/terms.html"
+    },
+    {
+      "src": "/calculadora-cientifica",
+      "dest": "/calculadora-cientifica.html"
+    },
+    {
+      "src": "/ley-de-ohm",
+      "dest": "/ley-de-ohm.html"
     }
   ]
 }

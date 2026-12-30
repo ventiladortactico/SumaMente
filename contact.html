@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto - SumaMente</title>
-    <meta name="description" content="Contáctanos para preguntas, sugerencias o soporte sobre SumaMente, la calculadora científica modular.">
+    <meta name="description" content="Contactá a SumaMente por consultas, sugerencias o problemas con la calculadora científica. Prepará un correo desde esta página.">
     <meta name="keywords" content="SumaMente, contacto, soporte, calculadora científica, ayuda">
     <meta property="og:title" content="Contacto - SumaMente">
-    <meta property="og:description" content="Contáctanos para preguntas, sugerencias o soporte sobre SumaMente, la calculadora científica modular.">
+    <meta property="og:description" content="Contactá a SumaMente por consultas, sugerencias o problemas con la calculadora científica.">
     <meta property="og:site_name" content="SumaMente">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://suma-mente.vercel.app/contact">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="es_AR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contacto - SumaMente">
-    <meta name="twitter:description" content="Contáctanos para preguntas, sugerencias o soporte sobre SumaMente, la calculadora científica modular.">
+    <meta name="twitter:description" content="Contactá a SumaMente por consultas, sugerencias o problemas con la calculadora científica.">
     <meta name="twitter:image" content="https://suma-mente.vercel.app/og-image.png">
     <link rel="canonical" href="https://suma-mente.vercel.app/contact">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,28 +28,28 @@
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "name": "Contacto - SumaMente",
-      "description": "Contáctanos para preguntas, sugerencias o soporte sobre SumaMente, la calculadora científica modular.",
+      "description": "Contactá a SumaMente por consultas, sugerencias o problemas con la calculadora científica.",
       "url": "https://suma-mente.vercel.app/contact"
     }
     </script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg: #0a0b0e;
-            --surface: #14161f;
-            --surface2: #1e232f;
-            --surface3: #2a3040;
-            --border: #2a3040;
-            --border2: #3a4155;
-            --text: #e8edf5;
-            --text2: #8a97b0;
-            --text3: #4a5570;
-            --accent: #4f9cf9;
-            --accent2: #38e8c8;
+            --bg: #070b18;
+            --surface: #151e36;
+            --surface2: #1b2745;
+            --surface3: #232f52;
+            --border: rgba(255,255,255,.1);
+            --border2: rgba(255,255,255,.16);
+            --text: #f5f7ff;
+            --text2: #94a3c7;
+            --text3: #94a3c7;
+            --accent: #22d3ee;
+            --accent2: #06b6d4;
         }
         body {
             font-family: 'Syne', sans-serif;
-            background: var(--bg);
+            background: linear-gradient(145deg, #0d1428, var(--bg));
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
@@ -64,6 +64,12 @@
             font-weight: 800;
             margin-bottom: 20px;
             color: var(--accent);
+        }
+        h2 {
+            font-size: 21px;
+            font-weight: 750;
+            margin: 28px 0 12px;
+            color: var(--text);
         }
         p {
             margin-bottom: 15px;
@@ -128,11 +134,12 @@
             border: 1px solid var(--border);
             margin-top: 30px;
         }
-        .info h3 {
+        .info h2 {
             color: var(--accent2);
             margin-bottom: 10px;
         }
     </style>
+    <script defer src="/js/contact-form.js"></script>
 </head>
 <body>
     <div class="container">
@@ -140,9 +147,12 @@
         
         <h1>Contacto</h1>
         
-        <p>¿Tienes preguntas, sugerencias o necesitas soporte? Completa el formulario y te responderemos lo antes posible.</p>
+        <p>SumaMente es una calculadora científica modular con herramientas para matemática, electrónica, física, química y otras áreas. Esta página permite preparar una consulta sobre el uso del sitio, enviar una sugerencia o describir un problema técnico.</p>
         
-        <form onsubmit="event.preventDefault(); alert('Gracias por tu mensaje. Te responderemos pronto.');">
+        <h2>Preparar una consulta</h2>
+        <p>Completá el formulario y se abrirá tu aplicación de correo con el mensaje listo para enviar. El mensaje no se envía hasta que lo confirmes allí.</p>
+        <p>También podés escribir directamente a <a href="mailto:joaquinsalgueiro15@gmail.com">joaquinsalgueiro15@gmail.com</a>.</p>
+        <form id="contact-form">
             <div class="form-group">
                 <label for="name">Nombre</label>
                 <input type="text" id="name" name="name" required>
@@ -163,16 +173,22 @@
                 <textarea id="message" name="message" required></textarea>
             </div>
             
-            <button type="submit">Enviar Mensaje</button>
+            <button type="submit">Abrir borrador de correo</button>
         </form>
         
         <div class="info">
-            <h3>Información Adicional</h3>
-            <p>Para consultas sobre la versión PRO, problemas técnicos o reportar bugs, incluye la mayor cantidad de detalles posible en tu mensaje.</p>
-            <p>Tiempo de respuesta: usualmente 24-48 horas hábiles.</p>
+            <h2>Qué incluir en el mensaje</h2>
+            <p>Para reportar un error, indicá el módulo y la fórmula, los valores ingresados, qué resultado esperabas y qué ocurrió. También ayuda mencionar el navegador y el dispositivo.</p>
+            <p>No incluyas contraseñas ni información médica, financiera u otros datos personales sensibles. El correo se prepara en tu dispositivo y lo enviás desde tu propia aplicación.</p>
         </div>
         
-        <p style="margin-top: 40px; font-size: 14px; color: var(--text3);">© 2024 SumaMente. Todos los derechos reservados.</p>
+        <h2>Otras consultas</h2>
+        <p>Para conocer las herramientas disponibles, visitá la <a href="/calculadora-cientifica">calculadora científica</a> o la <a href="/ley-de-ohm">calculadora de Ley de Ohm</a>. También podés revisar la <a href="/about">información sobre SumaMente</a> y la <a href="/privacy">Política de Privacidad</a>.</p>
+
+        <footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;color:var(--text3)">
+            <a href="/">Inicio</a> · <a href="/terms">Términos de Uso</a> · <a href="/privacy">Privacidad</a>
+            <p style="margin-top:12px">© 2026 SumaMente</p>
+        </footer>
     </div>
 </body>
 </html>

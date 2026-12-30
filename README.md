@@ -369,13 +369,17 @@ const {Key}Visual = { initCanvas, _loop, _startLoop, _stopLoop, ... };
 
 ## Estilos
 
-- Tema oscuro con colores CSS variables (`--bg`, `--surface`, `--accent`, etc.)
-- `--accent`: azul `#4f9cf9` (operadores, boton =)
-- `--accent4`: purpura `#a78bfa` (funciones cientificas)
+- Tema oscuro de alto contraste definido con variables CSS en `:root`.
+- Fondo azul noche con brillos cian y naranja de baja intensidad.
+- Tarjetas, pantalla y teclas usan capas distintas de la paleta para mejorar la jerarquia visual.
+- `--cyan`: `#22D3EE` (resultados, foco y tecla de igual)
+- `--orange`: `#FB923C` (operadores y acentos)
+- `--red`: `#F87171` (borrar y errores)
+- Inputs y resultados de formulas mantienen fondos oscuros diferenciados.
 - Monospace en toda la UI
 - Grid responsivo para chips y modulos
 - Animaciones via `requestAnimationFrame` en canvas
-- Transiciones suaves en hover/active de botones
+- Transiciones suaves en hover/active de botones y efecto onda del teclado
 
 ---
 

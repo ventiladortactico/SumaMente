@@ -14,7 +14,7 @@ const copyDir = (from, to) => {
             if (entry.name === 'node_modules' || entry.name === 'www' || entry.name === 'scripts' || entry.name === '.git' || entry.name === 'android' || entry.name === '.idea') continue;
             copyDir(s, d);
         } else {
-            if (entry.name === 'package.json' || entry.name === 'package-lock.json' || entry.name.endsWith('.md') || entry.name === '.gitignore' || entry.name === 'sumamente-keystore.jks') continue;
+            if (entry.name.startsWith('.env') || entry.name === 'package.json' || entry.name === 'package-lock.json' || entry.name.endsWith('.md') || entry.name === '.gitignore' || entry.name === 'sumamente-keystore.jks') continue;
             fs.copyFileSync(s, d);
         }
     }

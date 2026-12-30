@@ -821,7 +821,32 @@
       redes: window.RedesVisual,
       unit: window.UnidadesVisual
     };
-    trackAnimationLoops(visuals[moduleId]);
+    const visual = visuals[moduleId];
+    if (moduleId === "quim" && visual) {
+      if (typeof visual._startLoop !== "function") {
+        visual._startLoop = function (target, draw) {
+          const canvasId = typeof target === "string" ? target : target.id;
+          return this.startLoop(canvasId, draw);
+        };
+      }
+      if (typeof visual._stopLoop !== "function") {
+        visual._stopLoop = function (target) {
+          const canvasId = typeof target === "string" ? target : target.id;
+          if (this.loops[canvasId]) cancelAnimationFrame(this.loops[canvasId]);
+          delete this.loops[canvasId];
+        };
+      }
+      if (typeof visual._label !== "function") {
+        visual._label = function (context, text, x, y, color, size) {
+          context.fillStyle = color || "#94A3C7";
+          context.font = (size || 9) + "px 'JetBrains Mono', monospace";
+          context.textAlign = "center";
+          context.textBaseline = "alphabetic";
+          context.fillText(text, x, y);
+        };
+      }
+    }
+    trackAnimationLoops(visual);
 
     if (moduleId === "fis" && window.FisicaVisual && !installedVisuals.has(window.FisicaVisual)) {
       const visual = window.FisicaVisual;

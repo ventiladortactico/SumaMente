@@ -29,6 +29,14 @@
     {
       "src": "/ley-de-ohm",
       "dest": "/ley-de-ohm.html"
+    },
+    {
+      "src": "/calculadora-imc",
+      "dest": "/calculadora-imc.html"
+    },
+    {
+      "src": "/conversor-unidades",
+      "dest": "/conversor-unidades.html"
     }
   ]
 }

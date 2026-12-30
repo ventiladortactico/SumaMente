@@ -637,6 +637,9 @@
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let resultAnimation = null;
   const installedVisuals = new WeakSet();
+  const trackedVisuals = new WeakSet();
+  const animatedCanvases = new WeakSet();
+  window._visualAnimatedCanvases = animatedCanvases;
 
   function enhanceResultDisplay() {
     const result = document.getElementById("gen-result");
@@ -756,6 +759,7 @@
     visual[methodName] = function (canvas) {
       const startLoop = this._startLoop;
       this._startLoop = function (target, draw) {
+        animatedCanvases.add(canvas);
         if (reducedMotion()) {
           for (let index = 0; index < frameCount; index++) draw();
           return;
@@ -781,7 +785,44 @@
     };
   }
 
+  function trackAnimationLoops(visual) {
+    if (!visual || trackedVisuals.has(visual)) return;
+    for (const methodName of ["startLoop", "_startLoop", "animate"]) {
+      if (typeof visual[methodName] !== "function") continue;
+      const originalMethod = visual[methodName];
+      visual[methodName] = function (target, draw) {
+        if (typeof draw === "function") {
+          const canvas = target instanceof HTMLCanvasElement
+            ? target
+            : typeof target === "string" ? document.getElementById(target) : null;
+          if (canvas) animatedCanvases.add(canvas);
+        }
+        return originalMethod.apply(this, arguments);
+      };
+    }
+    trackedVisuals.add(visual);
+  }
+
   function installVisualPolish(moduleId) {
+    const visuals = {
+      acust: window.AcusticaVisual,
+      alg: window.AlgebraVisual,
+      civil: window.CivilVisual,
+      diseno: window.DisenoVisual,
+      electro: window.ElectroVisual,
+      fin: window.FinanzasVisual,
+      fis: window.FisicaVisual,
+      geom: window.GeometriaVisual,
+      mec: window.MecanicaVisual,
+      med: window.MedicinaVisual,
+      nutri: window.NutricionVisual,
+      prog: window.ProgramacionVisual,
+      quim: window.QuimicaVisual,
+      redes: window.RedesVisual,
+      unit: window.UnidadesVisual
+    };
+    trackAnimationLoops(visuals[moduleId]);
+
     if (moduleId === "fis" && window.FisicaVisual && !installedVisuals.has(window.FisicaVisual)) {
       const visual = window.FisicaVisual;
       addTrailToMethod(visual, "velocidad", "startLoop", trailColors.red, 5, trailColors.red);
@@ -814,6 +855,15 @@
         installVisualPolish(moduleId);
         callback();
       });
+    };
+  }
+
+  const originalRenderChart = window.renderChart;
+  if (typeof originalRenderChart === "function") {
+    window.renderChart = function (moduleId) {
+      const canvas = document.getElementById("chart-canvas-" + moduleId);
+      if (canvas) animatedCanvases.delete(canvas);
+      return originalRenderChart.apply(this, arguments);
     };
   }
 
@@ -865,6 +915,14 @@
   const originalStrokeText = prototype.strokeText;
   const originalClearRect = prototype.clearRect;
   const labelsByCanvas = new WeakMap();
+  const animatedCanvases = window._visualAnimatedCanvases;
+
+  function isNumericDataLabel(text) {
+    return /\d/.test(text) && (
+      /[=<>]/.test(text) ||
+      /\d\s*(?:m\/s|m(?:²|³|2|3)?|cm|mm|km|kg|g|ms|s|kpa|mpa|pa|atm|mmhg|n|j|w|v|a|hz|°[cf]|%|mol|ml|l)\b/i.test(text)
+    );
+  }
 
   function isManagedCanvas(canvas) {
     return canvas.id === "chart-canvas-general" || Boolean(canvas.closest(".mode-section"));
@@ -955,6 +1013,7 @@
   function drawText(original, context, args) {
     const canvas = context.canvas;
     const text = String(args[0]);
+    if (animatedCanvases && animatedCanvases.has(canvas) && isNumericDataLabel(text)) return;
     if (!isManagedCanvas(canvas) || !text.trim()) return original.apply(context, args);
     const position = placeText(context, text, args[1], args[2]);
     const adjustedArgs = Array.from(args);

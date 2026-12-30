@@ -385,7 +385,10 @@ body{background:radial-gradient(ellipse at 8% 2%,rgba(34,211,238,.08),transparen
 .sidebar{display:flex;flex-direction:column;gap:12px}
 
 /* HISTORY */
+.history-panel{height:238px;display:flex;flex-direction:column}
+.history-panel>.panel-body{display:flex;flex:1;min-height:0}
 .history-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+.history-panel .history-list{flex:1;min-height:0;max-height:none}
 .history-item{padding:8px 10px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);cursor:pointer;transition:border-color 0.15s;overflow-wrap:break-word;word-break:break-word}
 .history-item:hover{border-color:var(--border2)}
 .history-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
@@ -414,7 +417,7 @@ body{background:radial-gradient(ellipse at 8% 2%,rgba(34,211,238,.08),transparen
 .statusbar{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;border-top:1px solid var(--border);margin-top:12px}
 .ad-wrap{width:100%;overflow:hidden;min-height:50px;display:flex;justify-content:center;align-items:center;padding:4px 0}
 .ad-wrap.pro-hidden{display:none}
-#sidebar-ad-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;min-height:60px}
+#sidebar-ad-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;height:70px;min-height:70px}
 #sidebar-ad-wrap iframe{max-width:100%}
 .status-item{font-size:10px;color:var(--text3);letter-spacing:0.5px}
 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--success);display:inline-block;margin-right:5px;animation:pulse 2s infinite}
@@ -1526,7 +1529,7 @@ body{background:radial-gradient(ellipse at 8% 2%,rgba(34,211,238,.08),transparen
     <div class="ad-wrap" id="sidebar-ad-wrap"></div>
 
     <!-- Historial -->
-    <div class="panel">
+    <div class="panel history-panel">
       <div class="panel-header"><h2 class="panel-title">Historial</h2><button onclick="exportGenPDF()" aria-label="Exportar PDF" style="margin-left:auto;background:none;border:1px solid var(--border2);color:var(--text3);border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer;transition:all 0.15s" onmouseover="this.style.color='var(--accent2)';this.style.borderColor='var(--accent2)'" onmouseout="this.style.color='var(--text3)';this.style.borderColor='var(--border2)'"><span aria-hidden="true">📄</span> PDF</button></div>
       <div class="panel-body">
         <div class="history-list" id="history-list">
